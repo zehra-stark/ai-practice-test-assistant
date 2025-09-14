@@ -1,10 +1,9 @@
 version: 0.0
-
 os: linux
 
 files:
   - source: /
-    destination: /home/ec2-user/pt-assistant
+    destination: /home/ec2-user/PT_AI_Answer_Lambda
 
 hooks:
   AfterInstall:

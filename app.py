@@ -7,8 +7,8 @@ import requests
 # Constants
 S3_BUCKET = "pt-dataset-bucket-4539"
 S3_KEY = "pt-questions.json"
-API_URL = "https://1rphj963za.execute-api.us-east-1.amazonaws.com/ask"
-TOTAL_TIME = 3600  # 1hour
+API_URL = "https://9xqjq3c8ef.execute-api.us-east-1.amazonaws.com/ask"
+TOTAL_TIME = 5400  # 1h 30m
 NUM_QUESTIONS = 40
 MARKS_PER_QUESTION = 2
 MAX_MARKS = NUM_QUESTIONS * MARKS_PER_QUESTION
@@ -20,9 +20,9 @@ st.set_page_config(page_title="Practice Test Assistant 🎉", layout="wide")
 # Custom Styling
 st.markdown("""
 <style>
-/* Gradient Background (Orange -> Red -> Pink) */
+/* Gradient Background (Whizlabs Theme: Orange → Red → White) */
 .stApp { 
-    background: linear-gradient(135deg, #ff9966 0%, #ff5e62 50%, #ff3d7f 100%); 
+    background: linear-gradient(135deg, #ff6600 0%, #ff2e2e 50%, #ffffff 100%); 
     font-family: 'Arial', sans-serif; 
     color: white;
 }
@@ -32,7 +32,7 @@ st.markdown("""
     font-size: 2.5rem; 
     font-weight: bold; 
     text-align: center; 
-    background: linear-gradient(90deg, #ff6a00, #ee0979); 
+    background: linear-gradient(90deg, #ff6600, #ff2e2e); 
     -webkit-background-clip: text; 
     -webkit-text-fill-color: transparent; 
     margin-top: 10px;
@@ -44,6 +44,17 @@ st.markdown("""
     text-align: center; 
     color: #f8f8f8; 
     margin-bottom: 10px;
+}
+
+/* Centered Logo */
+.logo-container {
+    text-align: center;
+    margin-top: 10px;
+    margin-bottom: -10px;
+}
+.logo-container img {
+    width: 100px;
+    height: auto;
 }
 
 /* Question Box */
@@ -75,7 +86,7 @@ st.markdown("""
 /* Buttons */
 button { 
     border-radius: 8px; 
-    background: linear-gradient(135deg, #ff6a00 0%, #ee0979 100%); 
+    background: linear-gradient(135deg, #ff6600 0%, #ff2e2e 100%); 
     color: white; 
     padding: 10px 20px; 
     border: none; 
@@ -98,6 +109,16 @@ button {
 }
 </style>
 """, unsafe_allow_html=True)
+
+# Logo at the top center
+st.markdown(
+    f"""
+    <div class="logo-container">
+        <img src="https://play-lh.googleusercontent.com/pUxNfrcwglo40Se238mGSMCQwBI-8niKDse6zdvgVnR4iCkQMckNqoE_WhcCSQVz9w" alt="Whizlabs Logo">
+    </div>
+    """,
+    unsafe_allow_html=True,
+)
 
 # Title
 st.markdown('<div class="title">Practice Test Assistant 🎉</div>', unsafe_allow_html=True)
@@ -182,7 +203,7 @@ if not st.session_state.quiz_started:
 
     st.markdown('<div class="subtitle">Exam Details 🎯</div>', unsafe_allow_html=True)
     st.write(f"Questions: {NUM_QUESTIONS}")
-    st.write("Time: 1 Hour")
+    st.write("Time: 1h 30m")
     st.write(f"Max. Marks: {MAX_MARKS}")
     st.write(f"Passing: 70% ({PASS_MARKS} marks)")
 
@@ -225,7 +246,7 @@ else:
 
     # Timer
     st.sidebar.markdown(f'<div class="timer">Time Remaining ⏰: {st.session_state.time_remaining // 60}:{st.session_state.time_remaining % 60:02d}</div>', unsafe_allow_html=True)
-    if st.sidebar.button("Pause Quiz ⏸️"):
+    if st.sidebar.button("Pause Quiz ⬅️"):
         pause_quiz()
     if st.session_state.paused:
         if st.sidebar.button("Continue 🚀"):
@@ -271,3 +292,4 @@ else:
         st.session_state.current_question += 1
     if st.button("Submit Quiz 🎯"):
         submit_quiz()
+
